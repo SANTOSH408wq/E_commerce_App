@@ -18,6 +18,10 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  'rectangle.grid.2x2.fill': 'category',
+  'cart.fill': 'shopping-cart',
+  'arrow.triangle.2.circlepath': 'update',
+  'plus.circle.fill': 'add-circle',
 } as IconMapping;
 
 /**
