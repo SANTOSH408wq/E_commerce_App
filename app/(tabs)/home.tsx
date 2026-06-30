@@ -1,9 +1,9 @@
-import { FlatList, Text, View, StyleSheet } from 'react-native';
+import { useEffect, useState } from 'react';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useState, useEffect } from 'react';
-import { supabase } from '../supabase';
 import { ProductCard } from '../components/ProductCard';
 import { SearchBar } from '../components/SearchBar';
+import { supabase } from '../supabase';
 type Product = {
   id: string,
   title: string,
@@ -51,5 +51,6 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   productsContainer: {
     flex: 1,
+    marginBottom: 16,
   }
 });

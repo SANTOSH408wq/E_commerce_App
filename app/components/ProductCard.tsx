@@ -1,5 +1,6 @@
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { supabase } from '../supabase.js';
+import { useRouter } from 'expo-router';
 type ProductCardProps = {
   id: string;
   title: string;
@@ -9,6 +10,7 @@ type ProductCardProps = {
   onProductChange: () => void;
 };
 export function ProductCard({ id, title, price, imageUrl, category, onProductChange }: ProductCardProps) {
+  const router = useRouter();
   async function deleteProduct() {
     await supabase.from('products').delete().eq("id", id)
     onProductChange();
@@ -18,23 +20,23 @@ export function ProductCard({ id, title, price, imageUrl, category, onProductCha
   }
   return (
     <>
-      <View style={styles.card}>
+      <TouchableOpacity style={styles.card} onPress={() => router.push(`/product/${id}` as any)} activeOpacity={0.9}>
         <View style={styles.imageContainer}>
           <Image source={{ uri: imageUrl }} style={styles.image} />
           <Text style={styles.badge}>{category}</Text>
-          <TouchableOpacity style={styles.deleteButton}>
-            <Text style={styles.deletebuttontext} onPress={deleteProduct}>Delete</Text>
+          <TouchableOpacity style={styles.deleteButton} onPress={deleteProduct}>
+            <Text style={styles.deletebuttontext}>Delete</Text>
           </TouchableOpacity>
         </View>
 
         <View style={styles.info}>
           <Text style={styles.title} numberOfLines={2}>{title}</Text>
           <Text style={styles.price}>₹{price}</Text>
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText} onPress={addToCart}>Add to Cart</Text>
+          <TouchableOpacity style={styles.button} onPress={addToCart}>
+            <Text style={styles.buttonText}>Add to Cart</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </TouchableOpacity>
     </>
   )
 }
